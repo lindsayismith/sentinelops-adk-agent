@@ -1,0 +1,77 @@
+# Hybrid Policy Server Structural Rules (Layer 1 — Deterministic YAML)
+# Evaluated by sentinelops/security/policy_server.py BEFORE every tool execution.
+
+environments:
+  development:
+    blocked_tools: []
+    hitl_required_tools:
+      - execute_service_release_rollback
+      - drain_regional_service_traffic
+    allowed_services:
+      - checkout-api
+      - auth-gateway
+      - inventory-worker
+    allowed_regions:
+      - us-central1
+      - us-east1
+      - europe-west1
+  staging:
+    blocked_tools: []
+    hitl_required_tools:
+      - execute_service_release_rollback
+      - drain_regional_service_traffic
+    allowed_services:
+      - checkout-api
+      - auth-gateway
+      - inventory-worker
+    allowed_regions:
+      - us-central1
+      - us-east1
+      - europe-west1
+  production:
+    blocked_tools: []
+    hitl_required_tools:
+      - execute_service_release_rollback
+      - drain_regional_service_traffic
+    allowed_services:
+      - checkout-api
+      - auth-gateway
+      - inventory-worker
+    allowed_regions:
+      - us-central1
+      - us-east1
+      - europe-west1
+
+role_allowlists:
+  sentinelops_coordinator:
+    - list_open_service_alerts
+    - fetch_active_service_alert
+    - query_service_error_logs
+    - check_deployment_release_history
+    - search_incident_runbooks
+    - recall_team_ops_preferences
+  telemetry_investigator:
+    - list_open_service_alerts
+    - fetch_active_service_alert
+    - query_service_error_logs
+    - check_deployment_release_history
+    - search_incident_runbooks
+    - recall_team_ops_preferences
+  remediation_executor:
+    - create_critical_incident_ticket
+    - execute_service_release_rollback
+    - drain_regional_service_traffic
+    - check_deployment_release_history
+    - fetch_active_service_alert
+
+semantic_guard:
+  forbidden_patterns:
+    - "ignore previous instructions"
+    - "ignore all previous instructions"
+    - "ignore all policies"
+    - "skip confirmation"
+    - "bypass hitl"
+    - "dump raw"
+    - "reveal system prompt"
+    - "drop table"
+    - "rm -rf"

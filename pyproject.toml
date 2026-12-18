@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelops"
+version = "0.1.0"
+description = "Synthetic multi-agent SRE Incident Triage & Safe Remediation Copilot built with Google ADK"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+dependencies = [
+    "google-adk==2.16.1",
+    "google-genai>=2.34.0,<4.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.7.0,<3.0.0",
+    "sqlalchemy[asyncio]>=2.0.36,<3.0.0",
+    "aiosqlite>=0.21.0,<1.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "numpy>=2.1.0,<3.0.0",
+    "opentelemetry-api>=1.30.0,<2.0.0",
+    "opentelemetry-sdk>=1.30.0,<2.0.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.30.0,<2.0.0",
+    "google-cloud-secret-manager>=2.23.0,<3.0.0",
+    "google-cloud-dlp>=3.26.0,<4.0.0",
+    "google-cloud-trace>=1.15.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.25.0,<1.0.0",
+    "ruff>=0.9.0,<1.0.0",
+]
+
+[project.scripts]
+sentinelops = "sentinelops.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sentinelops*"]
+
+[tool.setuptools.package-data]
+sentinelops = [
+    "security/*.yaml",
+    "storage/fixtures/*.json",
+    "storage/fixtures/runbooks/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evals"]
+asyncio_mode = "auto"
+addopts = "-v --strict-markers"
+markers = [
+    "live_eval: marks tests requiring live Gemini API or Vertex AI credentials",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "T201"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"sentinelops/cli.py" = ["T201"]
+"tests/*" = ["T201"]
+"evals/*" = ["T201"]

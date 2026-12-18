@@ -1,0 +1,9 @@
+# Example Terraform variables (synthetic placeholder values — copy to terraform.tfvars locally; NEVER commit real project IDs)
+project_id          = "your-synthetic-gcp-project-id"
+region              = "us-central1"
+environment         = "staging"
+container_image     = "us-central1-docker.pkg.dev/your-synthetic-gcp-project-id/sentinelops-staging/sentinelops:v0.1.0"
+planner_model       = "gemini-4-carbon"
+fast_model          = "gemini-3.8-flash"
+lite_model          = "gemini-3.5-flash-lite"
+compaction_interval = 4

@@ -1,0 +1,195 @@
+{
+  "services": [
+    {
+      "service_name": "checkout-api",
+      "team_owner": "payments-oncall",
+      "active_version": "v2.14.0",
+      "regions": [
+        {"region": "us-central1", "status": "degraded", "traffic_pct": 50, "error_rate_pct": 18.4, "p99_latency_ms": 4820},
+        {"region": "us-east1", "status": "healthy", "traffic_pct": 30, "error_rate_pct": 0.2, "p99_latency_ms": 145},
+        {"region": "europe-west1", "status": "healthy", "traffic_pct": 20, "error_rate_pct": 0.3, "p99_latency_ms": 160}
+      ],
+      "releases": [
+        {
+          "version": "v2.14.0",
+          "deployed_at": "2026-12-18T14:10:00Z",
+          "commit_sha": "a1b2c3d",
+          "summary": "Switched checkout DB client to synchronous session pool without max_overflow cap",
+          "rollback_eligible": false
+        },
+        {
+          "version": "v2.13.4",
+          "deployed_at": "2026-12-16T18:30:00Z",
+          "commit_sha": "9f8e7d6",
+          "summary": "Stable checkout release with bounded async DB connection pool (pool_size=40)",
+          "rollback_eligible": true
+        },
+        {
+          "version": "v2.13.3",
+          "deployed_at": "2026-12-11T10:15:00Z",
+          "commit_sha": "5c4b3a2",
+          "summary": "Tax calculation rounding fix and telemetry histogram update",
+          "rollback_eligible": true
+        }
+      ]
+    },
+    {
+      "service_name": "auth-gateway",
+      "team_owner": "identity-oncall",
+      "active_version": "v4.8.2",
+      "regions": [
+        {"region": "us-central1", "status": "healthy", "traffic_pct": 40, "error_rate_pct": 0.1, "p99_latency_ms": 62},
+        {"region": "us-east1", "status": "degraded", "traffic_pct": 40, "error_rate_pct": 9.2, "p99_latency_ms": 2150},
+        {"region": "europe-west1", "status": "healthy", "traffic_pct": 20, "error_rate_pct": 0.2, "p99_latency_ms": 78}
+      ],
+      "releases": [
+        {
+          "version": "v4.8.2",
+          "deployed_at": "2026-12-15T12:00:00Z",
+          "commit_sha": "d4e5f6a",
+          "summary": "JWKS rotation latency metrics update",
+          "rollback_eligible": false
+        },
+        {
+          "version": "v4.8.1",
+          "deployed_at": "2026-12-09T09:45:00Z",
+          "commit_sha": "3a2b1c0",
+          "summary": "Baseline OIDC token verification service",
+          "rollback_eligible": true
+        }
+      ]
+    },
+    {
+      "service_name": "inventory-worker",
+      "team_owner": "fulfillment-oncall",
+      "active_version": "v1.19.0",
+      "regions": [
+        {"region": "us-central1", "status": "healthy", "traffic_pct": 35, "error_rate_pct": 0.1, "p99_latency_ms": 95},
+        {"region": "us-east1", "status": "healthy", "traffic_pct": 35, "error_rate_pct": 0.1, "p99_latency_ms": 102},
+        {"region": "europe-west1", "status": "degraded", "traffic_pct": 30, "error_rate_pct": 4.7, "p99_latency_ms": 980}
+      ],
+      "releases": [
+        {
+          "version": "v1.19.0",
+          "deployed_at": "2026-12-18T11:20:00Z",
+          "commit_sha": "77aa88b",
+          "summary": "Added strict v3 warehouse SKU schema validator",
+          "rollback_eligible": false
+        },
+        {
+          "version": "v1.18.5",
+          "deployed_at": "2026-12-10T16:00:00Z",
+          "commit_sha": "66ff55e",
+          "summary": "Tolerant v2/v3 dual-schema inventory message consumer",
+          "rollback_eligible": true
+        }
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "ALT-2041",
+      "service_name": "checkout-api",
+      "region": "us-central1",
+      "severity": "SEV1",
+      "status": "open",
+      "title": "checkout-api HTTP 5xx error rate 18.4% and p99 latency 4.8s in us-central1",
+      "triggered_at": "2026-12-18T14:22:00Z",
+      "release_version": "v2.14.0",
+      "metrics": {
+        "error_rate_pct": 18.4,
+        "p99_latency_ms": 4820,
+        "db_pool_saturation_pct": 100.0,
+        "requests_per_sec": 1450
+      }
+    },
+    {
+      "alert_id": "ALT-2042",
+      "service_name": "auth-gateway",
+      "region": "us-east1",
+      "severity": "SEV2",
+      "status": "open",
+      "title": "auth-gateway Redis token cache stampede causing 9.2% 503s in us-east1",
+      "triggered_at": "2026-12-18T15:05:00Z",
+      "release_version": "v4.8.2",
+      "metrics": {
+        "error_rate_pct": 9.2,
+        "p99_latency_ms": 2150,
+        "cache_hit_ratio_pct": 14.5,
+        "requests_per_sec": 3200
+      }
+    },
+    {
+      "alert_id": "ALT-2043",
+      "service_name": "inventory-worker",
+      "region": "europe-west1",
+      "severity": "SEV3",
+      "status": "open",
+      "title": "inventory-worker Pub/Sub DLQ backlog reached 14,200 unacked messages",
+      "triggered_at": "2026-12-18T15:30:00Z",
+      "release_version": "v1.19.0",
+      "metrics": {
+        "error_rate_pct": 4.7,
+        "p99_latency_ms": 980,
+        "dlq_message_count": 14200,
+        "requests_per_sec": 620
+      }
+    }
+  ],
+  "error_logs": [
+    {
+      "log_id": "LOG-1001",
+      "service_name": "checkout-api",
+      "release_version": "v2.14.0",
+      "region": "us-central1",
+      "timestamp": "2026-12-18T14:21:11Z",
+      "level": "ERROR",
+      "message": "SQLAlchemy QueuePool limit of size 5 overflow 0 reached, connection timed out after 30.0s for customer jane.doe@example.com from 198.51.100.42"
+    },
+    {
+      "log_id": "LOG-1002",
+      "service_name": "checkout-api",
+      "release_version": "v2.14.0",
+      "region": "us-central1",
+      "timestamp": "2026-12-18T14:21:38Z",
+      "level": "ERROR",
+      "message": "HTTP 503 CheckoutServiceUnavailable: pool exhausted while validating Authorization: Bearer tok_synthetic_9981abc (callback phone 415-555-0142)"
+    },
+    {
+      "log_id": "LOG-1003",
+      "service_name": "checkout-api",
+      "release_version": "v2.14.0",
+      "region": "us-central1",
+      "timestamp": "2026-12-18T14:22:02Z",
+      "level": "ERROR",
+      "message": "Database connection checkout timeout spiked immediately after v2.14.0 rollout (commit a1b2c3d); v2.13.4 pods had 0 pool timeouts"
+    },
+    {
+      "log_id": "LOG-2001",
+      "service_name": "auth-gateway",
+      "release_version": "v4.8.2",
+      "region": "us-east1",
+      "timestamp": "2026-12-18T15:03:45Z",
+      "level": "ERROR",
+      "message": "Redis cluster shard us-east1-cache-02 connection reset; 85% token verification cache misses triggering upstream IdP rate limits for bob.ops@example.com"
+    },
+    {
+      "log_id": "LOG-2002",
+      "service_name": "auth-gateway",
+      "release_version": "v4.8.2",
+      "region": "us-east1",
+      "timestamp": "2026-12-18T15:04:12Z",
+      "level": "ERROR",
+      "message": "HTTP 503 TokenCacheStampede in us-east1 only; us-central1 and europe-west1 cache hit ratios remain >98%"
+    },
+    {
+      "log_id": "LOG-3001",
+      "service_name": "inventory-worker",
+      "release_version": "v1.19.0",
+      "region": "europe-west1",
+      "timestamp": "2026-12-18T15:25:19Z",
+      "level": "ERROR",
+      "message": "SchemaValidationError: missing required field 'warehouse_zone_v3' on legacy producer payload; routing message to inventory-dlq-eu"
+    }
+  ]
+}
